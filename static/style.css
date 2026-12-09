@@ -76,6 +76,6 @@ td{
     padding: 8px 10px;
     border-bottom: 1px solid #ddd;
 }
-tbody tr:hover{
+tbody tr:hover{ 
     background: #e9ecef;
 }

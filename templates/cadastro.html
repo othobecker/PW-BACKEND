@@ -1,33 +1,104 @@
 {% extends "base.html" %}
 
-{% block titulo %}cadastro{% endblock %}
+{% block titulo %}
+Adicionar Game
+{% endblock %}
 
 {% block conteudo %}
-    <h1>Cadastro de alunos</h1>
 
-    <form method="POST" action="/cadastro" class="formulario">
-        <div class="campo">
-            <br><br>
-            <input type="text" id="nome" name="nome" required placeholder="Seu nome">
-        </div>
-        <div class="campo">
-            <label for="email">Email:</label>
-                <br><br>
-                <input type="email" id="email" name="email" required placeholder="email@gmail.com...">        
-        </div>
-        <div class="campo">
-            <label for="idade">Idade:</label>
-            <br><br>
-            <input type="number" id="idade" name="idade" required min="14" max="99">
-        </div>
-        <div class="campo">
-            <label for="curso">Curso:</label>
-            <select name="curso" id="curso">
-                <option value="web">Programação Web</option>
-                <option value="ia">Inteligência Artificial</option>
-                <option value="design">Design</option>
-            </select>
-        </div>
-        <button type="submit" class="btn-enviar">Cadastrar</button>
-    </form>
-    {% endblock %}
+<h1>Adicionar Novo Game</h1>
+
+<form method="POST" action="/cadastro" class="formulario">
+
+    <div class="campo">
+        <label for="nome">Nome do Game</label>
+        <br><br>
+
+        <input
+            type="text"
+            id="nome"
+            name="nome"
+            placeholder="Ex: GTA VI, Minecraft"
+            required
+        >
+    </div>
+
+    <br>
+
+    <div class="campo">
+
+        <label for="genero">Gênero</label>
+
+        <select name="genero" id="genero">
+
+            <option value="FPS / Tiro">
+                FPS / Tiro
+            </option>
+
+            <option value="RPG / Mundo Aberto">
+                RPG / Mundo Aberto
+            </option>
+
+            <option value="Ação / Aventura">
+                Ação / Aventura
+            </option>
+
+            <option value="Sandbox / Sobrevivência">
+                Sandbox / Sobrevivência
+            </option>
+
+            <option value="MOBA / Estratégia">
+                MOBA / Estratégia
+            </option>
+
+        </select>
+
+    </div>
+
+    <br>
+
+    <div class="campo">
+
+        <label for="plataforma">Plataforma</label>
+
+        <select name="plataforma" id="plataforma">
+
+            <option value="PC">PC</option>
+            <option value="PlayStation">PlayStation</option>
+            <option value="Xbox">Xbox</option>
+            <option value="Nintendo Switch">Nintendo Switch</option>
+            <option value="Mobile">Mobile</option>
+            <option value="Multiplataforma">Multiplataforma</option>
+
+        </select>
+
+    </div>
+
+    <br>
+
+    <div class="campo">
+
+        <label for="nota">Nota (0 a 10)</label>
+
+        <input
+            type="number"
+            id="nota"
+            name="nota"
+            step="0.1"
+            min="0"
+            max="10"
+            placeholder="Ex: 9.5"
+            required
+        >
+
+    </div>
+
+    <br>
+
+    <button type="submit" class="btn-salvar">
+        Salvar no Catálogo
+    </button>
+
+</form>
+
+{% endblock %}

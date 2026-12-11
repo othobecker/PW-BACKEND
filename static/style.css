@@ -1,81 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-
 }
-body{
-    font-family: 'Segoe UI', Arial, sans-serif ;
-    max-width: 800px;
+
+body {
+    font-family: 'Segoe UI', arial, sans-serif;
+    max-width: 900px;
     margin: 0 auto;
     padding: 20px;
-    background-color: #f0f2f5;
-    color: #333;
-
+    background: #1a1a2e;
+    color: #eaeaea;
 }
-h1{
-    color: #2c3e50;
-    margin-bottom: 15px;
-    border-bottom: 2px solid #2c3e50;
-    padding-bottom: 5px;
+.navbar{
+    background: #16213e;
+    padding: 14px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 20px;
+    border: 1px solid #0f3460;
 }
-h2{
-
-    margin: 25px 0 10px 0;
-    color: #2c3e50;
-}
-
-
-
-.campo{
-    margin-bottom: 12px;
-}
-input, select{
-    padding: 8px;
-    width: 100%;
-    margin-top: 4px;
-    background: white;
-    border: 1px solid #ccc;
+.navbar a {
+    color: #002dff;
+    text-decoration: none;
+    
 }
 
-button{
-    padding: 10px 20px;
-    width: 100%;
-    background: #2c3e50;
+:root {
+    --bg-principal: #0b0e14;
+    --bg-superficie: #151a23;
+    --bg-input: #0f131a;
+    --borda-sutil: #262f3f;
+    --destaque-primario: #6366f1;
+    --destaque-hover: #4f46e5;
+    --ciano-neon: #38bdf8;
+    --texto-principal: #f8fafc;
+    --texto-secundario:#94a3b8;
+    --verde-nota: #10b981;
+    --amarelo-nota: #f59e0b;
+    --vermelho-nota: #ef4444;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    background-color: var(--bg-principal);
+    background-image: radial-gradient(circle at top right, rgba(99, 102, 241, 0.08), transparent 49%);
+    color: var(--texto-principal);
+    min-height: 100vh;
+}
+
+.navbar {
+    background: rgba(21, 26, 35, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 16px 24px;
+    border-radius: 12px;
+    margin-bottom: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--borda-sutil);
+    box-shadow: 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+
+.navbar a {
+
+    color: var(--texto-principal);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+.navbar a:first-child:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--ciano-neon);
+}
+
+.navbar a:last-child {
+    background: var(--destaque-primario);
+    color: white;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+}
+
+.navbar a:last-child:hover {
+    background: var(--destaque-hover);
+    transform: translateY(-1px);
+}
+
+h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--texto-principal);
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+h1::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 26px;
+    background: linear-gradient(180deg, var(--ciano-neon), var (--destaque-primario));
+}
+
+.barra-busca {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    background: var(--bg-superficie);
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--borda-sutil);
+}
+
+.barra-busca input {
+    flex: 1;
+    padding: 12px, 16px;
+    border: 1px solid transparent;
+    border-radius: 8px ;
+    background: var(--bg-input);
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+
+.barra-busca input:focus {
+    outline: none;
+    border-color: var(--ciano-neon);
+}
+
+.barra-busca button{
+    padding: 12px, 24px;
+    background: var(--destaque-primario);
     color: white;
     border: none;
+    border-radius: 8px;
+    font-weight:  600;
+    font-size: 0.95rem;
     cursor: pointer;
-    font-size: 1em;
+    transition: background 0.2s, transform 0.15s;
 }
 
-button.hover{
-    background: #1a252f;
+.barra-busca button:hover {
+    background: var(--destaque-hover);
+    transform: translateY(-1px);
 }
 
-
-.erro{
-    margin-top: 20px;
-    padding: 15px;
-    background: white;
-    border-left: #c0392b;
-    font-weight: bold;
-}
-table{
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 10px;
-    background: white;
-}
-th{
-    background: #2c3e50;
-    color: white;
-    padding: 10px;
-    text-align: left;
-}
-td{
-    padding: 8px 10px;
-    border-bottom: 1px solid #ddd;
-}
-tbody tr:hover{ 
-    background: #e9ecef;
+.btn-limpar {
+    
 }
